@@ -55,6 +55,7 @@ html.marca main{padding-bottom:62px}
 #zoom{position:absolute;right:10px;top:22px;display:grid;gap:8px;cursor:default}#zoom button{width:44px;height:44px;padding:0;display:grid;place-items:center;background:#1d1830d9}#lock[aria-pressed=true]{color:var(--mate);border-color:var(--mate)}.no{animation:no .3s}@keyframes no{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .dot{transform:scale(var(--dot,1));transform-box:fill-box;transform-origin:center}
 #edge{position:absolute;inset:0;pointer-events:none}#edge i{position:absolute;width:32px;height:32px;margin:-16px;display:grid;place-items:center;border-radius:50%;background:#1d1830e6;border:2px solid currentColor}#edge svg{width:18px}#edge .m{color:var(--mate)}#edge .e{color:var(--foe)}
+#cover{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#1a0c16;overflow:hidden}#cover::backdrop{background:#1a0c16}#cover-go{display:block;position:relative;width:100%;height:100%;padding:0;border:0;border-radius:0;background:none}#cover-go:focus-visible{outline-offset:-6px}#cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#cover span{position:absolute;left:0;right:0;bottom:3%;font:400 25px/1.2 Smythe,Georgia,serif;color:#ffe9b8;text-shadow:0 0 3px #1a0c16,0 0 3px #1a0c16,0 2px 5px #1a0c16,0 0 12px #1a0c16;animation:chama 2.4s ease-in-out infinite}@keyframes chama{50%{opacity:.7}}@media(max-width:700px){html.marca #cover span{right:50%;bottom:22px}}@media(min-aspect-ratio:20/39){#cover img{object-position:50% 0}}@media(min-aspect-ratio:7/10){#cover img{object-fit:contain}}
 </style></head><body>
 <main>
 <header><h1 id="phase"></h1><p>Energia <b id="energy"></b></p></header>
@@ -63,6 +64,7 @@ html.marca main{padding-bottom:62px}
 <div id="talk"><div id="heard" hidden></div><p id="msg" aria-live="polite"></p><button id="go" class="main" hidden></button></div>
 <footer><button id="map" aria-pressed="false">Mapa</button><button id="sound" aria-pressed="true">Som</button><button id="m">Menu</button></footer>
 </main>
+<dialog id="cover" aria-label="Noite na Floresta"><button id="cover-go" aria-label="Noite na Floresta. Toque para começar"><picture><source media="(min-aspect-ratio: 20/39)" srcset="capa-baixa.webp"><img src="capa.webp" alt="" fetchpriority="high"></picture><span>Toque para começar</span></button></dialog>
 <dialog id="intro"><h2 id="intro-t"></h2><p id="intro-p"></p><div id="intro-g"></div><div class="row"><button class="main" id="intro-go">Entendi</button></div></dialog>
 <dialog id="menu"><h2>Noite na Floresta</h2><div class="stack"><button class="main" id="m-play"></button>
 <button id="m-day">Floresta do dia</button><p>Uma floresta nova por dia, igual para todo mundo. Faça pontos e compare com seus amigos.</p>
@@ -611,7 +613,9 @@ $('m-sound').addEventListener('click', async () => {
 // no site: espaço para a marca do Netlify e caminho de volta à versão 1
 document.documentElement.classList.toggle('marca', /netlify\.app$/.test(location.hostname)); $('m-old').hidden = !/\/2\/(index\.html)?$/.test(location.pathname);
 const hot = window.claude?.hot; hot?.snapshot?.(() => ({ ph, quiet: mute, genes, zoom, lock }));
-const boot = d => { let v = d; try { v ??= JSON.parse(localStorage.getItem(KEY)); } catch {} if (PHASES[v?.ph]) { ph = v.ph; mute = !!v.quiet; zoom = v.zoom > 0 && v.zoom <= ZMAX ? v.zoom : 0; lock = !!v.lock && !!zoom; genes = (v.genes || []).filter(g => TRAITS[g]).slice(-GENES); } $('trait-list').innerHTML = geneList(Object.keys(TRAITS)); $('foe-list').innerHTML = foeList(['corredor', 'vigia']); labels(); begin(); menu(); };
+const boot = d => { let v = d; try { v ??= JSON.parse(localStorage.getItem(KEY)); } catch {} if (PHASES[v?.ph]) { ph = v.ph; mute = !!v.quiet; zoom = v.zoom > 0 && v.zoom <= ZMAX ? v.zoom : 0; lock = !!v.lock && !!zoom; genes = (v.genes || []).filter(g => TRAITS[g]).slice(-GENES); } $('trait-list').innerHTML = geneList(Object.keys(TRAITS)); $('foe-list').innerHTML = foeList(['corredor', 'vigia']); labels(); begin(); $('cover').showModal(); };
+// a capa abre o jogo; tocar nela (ou Esc) leva ao menu
+$('cover-go').addEventListener('click', () => { wake(); $('cover').close(); }); $('cover').addEventListener('close', menu);
 hot?.ready ? hot.ready(boot) : boot(hot?.data);
 
 }

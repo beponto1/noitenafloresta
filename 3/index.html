@@ -101,6 +101,50 @@ html.marca main{padding-bottom:62px}
 /*fim-capa*/
 html.marca #cover-go{bottom:calc(58px + max(0px,(100vh - 662px)*.12))}html.marca #cover-by{bottom:calc(2px + env(safe-area-inset-bottom,0px))}
 #edge .memo{width:28px;height:28px;margin:-14px;border-style:dashed}#edge .memo svg{width:14px}#heard:has(span:nth-child(3)){gap:4px}#heard:has(span:nth-child(3)) span{font-size:14px;gap:4px;padding:2px 8px 2px 6px}#genes .salvos{color:var(--soft);font-size:16px;margin-right:10px}.salvos b{color:var(--mate);font-size:18px}</style></head><body>
+<style>
+/* Celulares com sistema antigo. Entra na página por monta.py e por monta3.py (3.0), logo depois de <body>. */
+@supports not (height:100dvh){main{height:100%}dialog:not(#cover):not(#linha){max-height:88%}}
+@supports not (color:color-mix(in srgb,red,red)){
+.bt,button{border-color:var(--edge)}
+#heard span{background:var(--panel);border-color:var(--edge)}
+dialog:not(#cover){box-shadow:inset 0 0 0 4px #0005,0 18px 60px #000c;background:radial-gradient(120% 60% at 50% 0,#ffffff24,#0000 70%),var(--panel)}
+#li-fim{background:linear-gradient(#0000,var(--panel) 16%)}
+#veu{background:radial-gradient(var(--panel),#05040c)}
+.flut button{background:var(--panel)}
+#map[aria-pressed=true]{background:var(--edge)}
+}
+@supports not selector(:has(a)){.casa small{opacity:1}#linha::backdrop{background:#050310e6!important}}
+/* Enquanto o jogo carrega, a cor da capa; se ele não abrir, um aviso no lugar da tela escura. */
+#abre{position:fixed;top:0;right:0;bottom:0;left:0;z-index:9;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:#f1e6cf;color:#3a2036;font-size:18px}
+#abre b{display:block;font:400 38px/1.1 Smythe,Georgia,serif;color:#2b1a2c}#abre p{margin:12px auto 0;max-width:320px}
+#abre small{display:block;margin-top:18px;font-size:13px;color:#6b4a3a;word-break:break-word}
+#abre button{margin-top:18px;color:#fff6df;background:#5a3216;border-color:#5a3216;padding:10px 24px}
+#abre:not(.falhou) p{animation:pulse 1.6s ease-in-out infinite}
+</style>
+<div id="abre" role="status"><div><b>Noite na Floresta</b><p>Carregando</p></div></div>
+<script>
+// Escrito em JavaScript antigo de propósito: precisa rodar justamente onde o jogo não roda.
+var ABRE = (function () {
+  var erro = '', fim = false, tela = document.getElementById('abre');
+  window.addEventListener('error', function (e) { if (!erro && e.message) erro = e.message; });
+  function falha() {
+    fim = true; tela.className = 'falhou'; tela.setAttribute('role', 'alert');
+    tela.innerHTML = '<div><b>Noite na Floresta</b><p>O jogo não conseguiu abrir neste aparelho. Atualize o sistema do celular e o navegador e tente de novo. No iPhone, é preciso ter o iOS 15.4 ou mais novo.</p><button type="button">Tentar de novo</button><small></small></div>';
+    tela.getElementsByTagName('button')[0].onclick = function () { location.reload(); };
+    var ua = navigator.userAgent, v = /OS (\d+[_\d]*) like Mac/.exec(ua) || /Android [\d.]+/.exec(ua) || [''], n = /(CriOS|Chrome|SamsungBrowser|FxiOS|Firefox|Version)\/[\d.]+/.exec(ua) || [''];
+    tela.getElementsByTagName('small')[0].appendChild(document.createTextNode('Se continuar assim, envie uma foto desta tela a quem passou o link. ' + [v[0], n[0], erro || 'demorou demais'].join(' | ')));
+  }
+  // chamado depois do jogo: a capa abriu? Então esta tela sai.
+  function confere(n) {
+    if (fim) return; var capa = document.getElementById('cover');
+    if (capa && capa.open) { fim = true; tela.parentNode.removeChild(tela); return; }
+    if (erro || n > 40) return falha();
+    setTimeout(function () { confere(n + 1); }, 250);
+  }
+  return { confere: confere };
+})();
+</script>
+
 <div id="sky" aria-hidden="true"></div>
 <main>
 <header><div><h1 id="phase"></h1><p><span id="place"></span><span id="level"></span></p></div><div class="en"><p>Energia <b id="energy"></b></p><span id="bar" aria-hidden="true"></span></div></header>
@@ -139,7 +183,7 @@ html.marca #cover-go{bottom:calc(58px + max(0px,(100vh - 662px)*.12))}html.marca
 <h3>Tipos de predador</h3><ul id="foe-list"></ul><h3>O que a prole herda</h3><p>O símbolo de um parceiro mostra a característica dele. Em cada geração, você escolhe uma entre as dos parceiros encontrados e a guarda na fita da linhagem, sem efeito imediato. Na terceira, a espécie muda: vence a característica que mais se repetiu e, se as três forem diferentes, você escolhe. A mudança aparece no corpo e vale para as gerações seguintes.</p><ul id="trait-list"></ul><p style="margin-top:12px">Na natureza a herança mistura muitos genes dos dois pais. E as mudanças levam muito mais do que três gerações. Aqui tudo foi simplificado para o jogo.</p></div>
 <div class="row"><button class="main" id="rules-ok">Voltar ao jogo</button><button id="rules-more">Ver todas as regras</button></div></dialog>
 <script>
-{
+(() => {
 // Noite na Floresta 2.0: regras do jogo, sem nada de tela.
 // Mundo: hexágono de raio 8 (217 células). Ninguém sabe onde os outros estão no começo.
 const R = 8, C = [], IX = {};
@@ -1839,5 +1883,5 @@ const boot = d => { let v = d; try { v ??= JSON.parse(localStorage.getItem(KEY))
 $('cover-go').addEventListener('click', async () => { if ($('cover').classList.contains('sai')) return; wake(); if (cor) play(CAPA3.clique, 0, cor); $('cover').classList.add('sai'); if (!calm.matches) await wait(620); $('cover').close(); try { CAPA3.para(); } catch {} }); $('cover').addEventListener('cancel', e => e.preventDefault()); $('cover').addEventListener('keydown', e => { if (e.key === 'Escape') e.preventDefault(); }); $('cover').addEventListener('close', () => { menu(); setTimeout(() => FESTA.prepara(), 1200); inclina(); });
 hot?.ready ? hot.ready(boot) : boot(hot?.data);
 
-}
-</script></body></html>
+})();
+</script><script>ABRE.confere(0)</script></body></html>

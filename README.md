@@ -2,7 +2,7 @@
 
 Jogo de lógica em HTML5, para jogar no navegador: https://noitenafloresta.netlify.app
 
-- `/`: versão 2, a atual (2.6)
+- `/`: versão 2, a atual (2.7)
 - `/1/`: versão 1
 - `/3/`: teste da 3.0, em que é preciso salvar todos os parceiros
 

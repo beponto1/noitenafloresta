@@ -104,7 +104,7 @@ dl{margin:0;display:grid;gap:1.1em}dt{color:#cfc6b4;font-size:.94em}dd{margin:0;
 <li><svg data-lei="nectar"></svg><span><b>O néctar</b> devolve 2 de energia. Basta passar por ele.</span></li></ul>
 <p class="fim">O segredo: cante num lugar e encontre o parceiro em outro.</p></section>
 <button id="volta">‹</button><button class="ouro" id="ir">Continuar</button></div></div></dialog>
-<script>{
+<script>(() => { // função, e não bloco solto: o Safari anterior ao iOS 17.4 não enxerga as const dele (WebKit 163209)
 // Regras do jogo, sem nada de tela. Células numeradas num hexágono de raio 4 (61 células).
 const R = 4, C = [], IX = {};
 for (let r = -R; r <= R; r++) for (let q = -R; q <= R; q++) if (Math.abs(q + r) <= R) { IX[q + ',' + r] = C.length; C.push([q, r]); }
@@ -1008,4 +1008,4 @@ const CANTOS = [['ar-8', '#bfe8ff'], ['terra-9', '#ffb45e'], ['vida-8', '#86ff6a
   };
   if (!matchMedia('(prefers-reduced-motion:reduce)').matches) { const v = setInterval(() => { if ($('solo').className) { clearInterval(v); liga(); } }, 200); }
 }
-}</script></body></html>
+})();</script></body></html>

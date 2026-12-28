@@ -166,7 +166,7 @@ var ABRE = (function () {
 <button id="m-day">Desafio diário</button><p>Um cenário novo todos os dias, igual para todos.</p>
 <div class="two"><button id="help">Regras</button><button id="credits">Créditos</button><button id="m-music" aria-pressed="true"></button><button id="m-sound">Testar som</button></div><p id="sound-say" aria-live="polite" hidden></p>
 <button id="m-first">Começar outra linhagem (geração 1)</button><button id="m-poster">Voltar ao pôster</button><a id="m-novo" href="3/" hidden>Testar a versão 3</a><a id="m-old" href="1/" hidden>Jogar a versão 1</a></div></dialog>
-<dialog id="creditos"><h2>Créditos</h2><p>Criação e desenvolvimento: <b>Bruno Accioly</b></p><p>Música: “Gravidade baixa”, composta para este jogo.</p><p>Feito com a ajuda do Claude, da Anthropic: programação, desenhos, música e testes.</p><p>Letras: Alegreya Sans, de Juan Pablo del Peral, Smythe, de Vernon Adams, e Caesar Dressing, da Open Window. Licença livre SIL OFL 1.1.</p><p>Versão 2.8<br>Noite na Floresta © 2026 Bruno Accioly</p><div class="row"><button class="main" id="cr-ok">Voltar</button></div></dialog>
+<dialog id="creditos"><h2>Créditos</h2><p>Criação e desenvolvimento: <b>Bruno Accioly</b></p><p>Música: “Gravidade baixa”, composta para este jogo.</p><p>Feito com a ajuda do Claude, da Anthropic: programação, desenhos, música e testes.</p><p>Letras: Alegreya Sans, de Juan Pablo del Peral, Smythe, de Vernon Adams, e Caesar Dressing, da Open Window. Licença livre SIL OFL 1.1.</p><p>Versão 2.9<br>Noite na Floresta © 2026 Bruno Accioly</p><div class="row"><button class="main" id="cr-ok">Voltar</button></div></dialog>
 <dialog id="day"><h2 id="day-t"></h2><p id="day-p"></p><div id="day-fila"></div><img id="day-img" alt="Cartão com o resultado de hoje" hidden><div class="row"><button class="main" id="share">Enviar resultado</button><button id="again-day">Treinar de novo</button><button id="day-menu">Menu</button></div></dialog>
 <dialog id="rules"><h2>Leis da Noite</h2>
 <ul class="leis"><li><span class="peca" data-peca="you"></span><span><b>Você</b> está só. Encontre um parceiro antes que a energia termine.</span></li>
@@ -182,7 +182,7 @@ var ABRE = (function () {
 <tr><th>Forte</th><td>1 ou 2</td><td>Exatamente</td><td>Parceiro 2, predador 3</td></tr>
 <tr><th>Médio</th><td>3 ou 4</td><td>Quase, erra até 1 célula</td><td>2</td></tr>
 <tr><th>Fraco</th><td>5 ou 6</td><td>Só uma ideia, erra até 3</td><td>1</td></tr></tbody></table>
-<p>Mais longe do que isso, ninguém ouve. Com Chamado forte, as distâncias passam a ser até 2, até 5 e até 8 células. O predador alcança você quando chega a uma célula ao lado (o Vigia, a 2 células): as células vermelhas mostram esse alcance. Só é possível escolher uma delas para chegar a um parceiro que já ouviu o seu chamado, porque o encontro acontece antes da vez do predador. Se um predador aparecer durante a caminhada, você continua até a célula escolhida.</p>
+<p>Mais longe do que isso, ninguém ouve. Com Chamado forte, as distâncias passam a ser até 2, até 5 e até 8 células. O predador alcança você quando chega a uma célula ao lado (o Vigia, a 2 células, se não houver pedras no meio): as células vermelhas mostram esse alcance. Só é possível escolher uma delas para chegar a um parceiro que já ouviu o seu chamado, porque o encontro acontece antes da vez do predador. Se um predador aparecer durante a caminhada, você continua até a célula escolhida.</p>
 <p>Quem responde brilha através da névoa enquanto caminha. Depois some e deixa uma sombra no último lugar em que foi visto. Arraste a floresta para olhar em volta, ou toque no ícone do mapa para ver tudo de longe. Com dois dedos você aproxima e afasta. O cadeado trava esse zoom, e o botão abaixo dele volta ao automático.</p>
 <p>Da geração 2 em diante, o predador que chega ao lugar do som e não encontra ninguém ainda procura: por até 3 turnos, persegue quem estiver a até 5 células dele, 2 células por turno. Afaste-se mais do que isso, e ele desiste.</p><p>Da geração 5 em diante, os predadores também ouvem a resposta dos parceiros, que alcança 5 células e soa um pouco mais baixa que o seu chamado. Quando ouvem os dois, ficam confusos e escolhem um, com mais chance para o som mais forte. O parceiro desvia dos predadores que rosnaram, sem deixar de caminhar em sua direção. Só corre risco o parceiro que já respondeu. Se eles alcançarem o último, a linhagem termina.</p>
 <h3>Tipos de predador</h3><ul id="foe-list"></ul><h3>O que a prole herda</h3><p>O símbolo de um parceiro mostra a característica dele. Cada encontro guarda uma na fita da linhagem, sem efeito imediato. No terceiro encontro a espécie muda: vence a característica que mais se repetiu e, se as três forem diferentes, você escolhe. A mudança aparece no corpo e vale para as gerações seguintes.</p><ul id="trait-list"></ul><p style="margin-top:12px">Na natureza a herança mistura muitos genes dos dois pais. E as mudanças levam muito mais do que três gerações. Aqui tudo foi simplificado para o jogo.</p></div>
@@ -225,10 +225,12 @@ const TRAITS = {
 const FOES = {
   ouvinte: { name: 'Predador', steps: RULES.steps, error: RULES.error, catch: 1 },
   corredor: { name: 'Corredor', about: 'corre uma célula a mais, mas se confunde mais sobre a origem do chamado', steps: { 3: 4, 2: 3, 1: 2 }, error: { 3: 0, 2: 2, 1: 4 }, catch: 1 },
-  vigia: { name: 'Vigia', about: 'anda pouco, mas alcança você a 2 células de distância', steps: { 3: 2, 2: 1, 1: 1 }, error: RULES.error, catch: 2 },
+  vigia: { name: 'Vigia', about: 'anda pouco, mas alcança você a 2 células, se não houver pedras no meio', steps: { 3: 2, 2: 1, 1: 1 }, error: RULES.error, catch: 2 },
   farejador: { name: 'Farejador', about: 'sente o seu cheiro a até 4 células e caminha 1 por turno na sua direção, mesmo sem ouvir nada', steps: RULES.steps, error: RULES.error, catch: 1, nose: 4 },
 };
 const reachOf = (s, i) => FOES[s.k[i]].catch;
+// O predador em e, de alcance z, pega quem está em c? Pedra no meio impede: a 2 células, precisa haver uma passagem livre entre os dois.
+const alcanca = (e, c, z) => { const d = dist(e, c); return d <= z && (d < 2 || NB[e].some(n => dist(n, c) === 1 && !WALL.has(n))); };
 // Fita da linhagem (aprovada por b): cada encontro guarda a característica do parceiro, sem efeito. No terceiro a espécie muda:
 // vence a mais repetida; se as três forem diferentes, o jogador escolhe. No máximo uma mutação de cada característica.
 const FITA = 3, GENES = 4;
@@ -248,7 +250,7 @@ const dodge = (s, i) => {
   const direct = rush(s.m[i], s.p, s.om[i].n, [...s.e, ...s.m.filter((x, j) => j !== i)]); if (direct) return direct; // alcança o jogador agora: vai, mesmo ao lado do predador
   const o = s.om[i], a = s.m[i], foes = s.e.flatMap((e, k) => s.oe[k] ? [[e, reachOf(s, k)]] : []), near = foes.some(([e]) => dist(e, a) <= 6); if (!near) return path(a, o.t, o.n);
   const n = foes.some(([e]) => dist(e, a) <= 2) ? RULES.mate : o.n, home = field(o.t), from = { [a]: null }, busy = c => s.e.includes(c) || s.m.some((x, j) => j !== i && x === c), bad = c => home[c] + foes.reduce((v, [e, z]) => v + 1.5 * Math.max(0, 4 + z - dist(c, e)), 0); let f = [a], best = a;
-  for (let k = 0; k < n; k++) { const g = []; for (const c of f) for (const x of NB[c]) if (!(x in from) && !WALL.has(x) && !foes.some(([e, z]) => dist(e, x) <= z)) { from[x] = c; g.push(x); if (!busy(x) && bad(x) < bad(best) - 1e-9) best = x; } f = g; }
+  for (let k = 0; k < n; k++) { const g = []; for (const c of f) for (const x of NB[c]) if (!(x in from) && !WALL.has(x) && !foes.some(([e, z]) => alcanca(e, x, z))) { from[x] = c; g.push(x); if (!busy(x) && bad(x) < bad(best) - 1e-9) best = x; } f = g; }
   const p = []; for (let c = best; c !== null; c = from[c]) p.unshift(c); return p;
 };
 
@@ -286,7 +288,7 @@ const meets = (s, c) => s.m.some((m, i) => m === c && s.called[i]);
 const moves = s => {
   const from = { [s.p]: null }, out = [], foes = s.e.map((e, i) => shown(s, e, s.oe[i]) ? [e, reachOf(s, i)] : 0).filter(Boolean), shy = s.m.filter((m, i) => !s.called[i]); let f = [s.p];
   for (let k = 0; k < s.body.walk; k++) { const g = []; f.sort((x, y) => s.nec.includes(y) - s.nec.includes(x) || s.pod.includes(x) - s.pod.includes(y));
-    for (const c of f) for (const n of NB[c]) if (!(n in from) && !WALL.has(n) && !foes.some(([e, z]) => dist(e, n) <= z) && !shy.includes(n)) { from[n] = c; g.push(n); out.push(n); } f = g; }
+    for (const c of f) for (const n of NB[c]) if (!(n in from) && !WALL.has(n) && !foes.some(([e, z]) => alcanca(e, n, z)) && !shy.includes(n)) { from[n] = c; g.push(n); out.push(n); } f = g; }
   const last = {}; s.m.forEach((m, i) => { if (m < 0 || !s.called[i] || m in from) return; const p = rush(s.p, m, s.body.walk, [...shy, ...s.e.filter((e, k) => shown(s, e, s.oe[k]))]); if (p) { last[m] = p.slice(1); out.push(m); } });
   return { out, path: c => { if (last[c]) return [...last[c]]; const p = []; for (; c !== s.p; c = from[c]) p.unshift(c); return p; } };
 };
@@ -307,7 +309,7 @@ const walk = (s, c) => { const before = s.e.map((e, k) => shown(s, e, s.oe[k]));
 function* trek(s, route) {
   const end = route.at(-1); let p = [...route];
   while (p.length && !s.e.includes(p[0])) { const c = p.shift(), saw = walk(s, c); yield { c, saw: saw && !(meets(s, end) && !p.length) };
-    if (saw && p.length) { const risk = C.map((_, x) => x).filter(x => x !== end && s.e.some((e, k) => shown(s, e, s.oe[k]) && dist(e, x) <= reachOf(s, k))), shy = s.m.filter((m, i) => !s.called[i]), q = rush(s.p, end, p.length, [...risk, ...shy, ...s.e]); if (q) p = q.slice(1); } }
+    if (saw && p.length) { const risk = C.map((_, x) => x).filter(x => x !== end && s.e.some((e, k) => shown(s, e, s.oe[k]) && alcanca(e, x, reachOf(s, k)))), shy = s.m.filter((m, i) => !s.called[i]), q = rush(s.p, end, p.length, [...risk, ...shy, ...s.e]); if (q) p = q.slice(1); } }
 }
 // Vez dos seres menores: fogem quando o jogador está a até 2 células, senão passeiam a cada dois turnos. De tempos em tempos cantam e se denunciam.
 const small = (s, frame) => s.x.forEach((a, i) => { if (a < 0) return;
@@ -342,19 +344,19 @@ const reply = (s, roam, warned, frame = () => {}) => {
       if (o.busca) { if (dist(s.e[k], s.p) > RULES.hunt) { s.oe[k] = null; continue; } o.t = o.o = s.p; }
       const p = path(s.e[k], o.t, o.n);
       // na caçada, quem já respondeu também pode ser pego; quem ficou calado, não. O predador que pega alguém para ali.
-      const prey = () => { const j = s.hunt ? s.m.findIndex((m, j) => m >= 0 && s.called[j] && dist(s.e[k], m) <= z) : -1; if (j < 0) return false; s.grave[j] = s.m[j]; s.m[j] = -1; s.om[j] = null; frame(); return true; };
+      const prey = () => { const j = s.hunt ? s.m.findIndex((m, j) => m >= 0 && s.called[j] && alcanca(s.e[k], m, z)) : -1; if (j < 0) return false; s.grave[j] = s.m[j]; s.m[j] = -1; s.om[j] = null; frame(); return true; };
       let ate = prey();
-      for (let i = 1; !ate && i < p.length; i++) { if (i === p.length - 1 && taken(p[i])) break; s.e[k] = p[i]; frame(); if (dist(p[i], s.p) <= z) return 'caught'; ate = prey(); }
+      for (let i = 1; !ate && i < p.length; i++) { if (i === p.length - 1 && taken(p[i])) break; s.e[k] = p[i]; frame(); if (alcanca(p[i], s.p, z)) return 'caught'; ate = prey(); }
       if (ate && s.m.every(m => m < 0)) return 'alone';
       const mais = o.busca ? o.busca - 1 : RULES.tries;
       s.oe[k] = s.busca && !ate && mais && dist(s.e[k], s.p) <= RULES.hunt ? { b: 1, o: s.p, prey: -1, r: 0, n: Math.min(RULES.chase, FOES[s.k[k]].steps[2]), t: s.p, wait: false, busca: mais } : null;
     } else if (FOES[s.k[k]].nose >= dist(s.e[k], s.p)) {
       // o Farejador segue o cheiro, uma célula por turno; quem ainda não o via não é pego de surpresa
-      const c = step(s.e[k], s.p); if (!taken(c) && (warned[k] || dist(c, s.p) > z)) { s.e[k] = c; frame(); if (dist(c, s.p) <= z) return 'caught'; }
+      const c = step(s.e[k], s.p); if (!taken(c) && (warned[k] || !alcanca(c, s.p, z))) { s.e[k] = c; frame(); if (alcanca(c, s.p, z)) return 'caught'; }
     } else if (roam) {
       const c = any(NB[s.e[k]].filter(n => !WALL.has(n)));
       // quem passeia não ataca de surpresa: só pega se o jogador já o via
-      if (!taken(c) && (warned[k] || dist(c, s.p) > z)) { s.e[k] = c; frame(); if (dist(c, s.p) <= z) return 'caught'; }
+      if (!taken(c) && (warned[k] || !alcanca(c, s.p, z))) { s.e[k] = c; frame(); if (alcanca(c, s.p, z)) return 'caught'; }
     }
   }
   if (!s.hunt && mates(s, roam, frame)) return 'win';
@@ -1375,7 +1377,7 @@ const NEWS = {
   4: ['O parceiro também corre risco', 'Os predadores estão atentos a tudo. Eles ouvem seu chamado, assim como a resposta dos parceiros. Mas, quando ouvem os dois, podem ficar confusos: vão atrás do seu chamado ou da resposta. O parceiro sabe do risco e caminha em sua direção, atento para desviar do predador. Se eles alcançarem um, procure outro. Se era o último, a linhagem termina.'],
   5: ['Ninguém fica parado', 'Nesta geração, quem não ouviu o chamado passeia ao acaso. A sombra mostra onde alguém foi visto, mas ele pode já não estar lá.'],
   6: ['O labirinto', 'Cenário em que as pedras formam corredores. O chamado passa por cima delas, mas ninguém passa. Quem ouviu pode demorar mais para chegar, inclusive os predadores. Agora você também caça: seres menores piam na névoa, e quem alcança um deles ganha 4 de energia.'],
-  7: ['Os vigias', 'Cenário só com vigias. Eles andam pouco, mas alcançam você a 2 células de distância. Contorne de longe.'],
+  7: ['Os vigias', 'Cenário só com vigias. Eles andam pouco, mas alcançam você a 2 células de distância, se não houver pedras no meio. Contorne de longe ou use as pedras como abrigo.'],
   8: ['Vozes distantes', 'Os parceiros estão longe. Quem ouve fraco caminha devagar e se confunde sobre a origem do som. Escolha bem de onde chamar. E um predador novo não precisa ouvir nada para te encontrar:'],
   9: ['Os corredores', 'Cenário só com corredores. Eles chegam depressa, mas se confundem com um chamado distante. Chame e saia do lugar.'],
   10: ['A fome', 'Você nasceu com pouca energia, mas a névoa esconde mais cristais de néctar. Cada passo conta.'],
@@ -1571,7 +1573,7 @@ function draw(shot) {
   h += mv.out.filter(c => c !== aim).map(c => `<polygon class="sob" points="${poly(c, S - 2.4)}"/><polygon class="passo" points="${poly(c, S - 2.4)}"/>`).join('');
   if (aim >= 0) h += `<polyline points="${[s.p, ...mv.path(aim)].map(c => X(c) + ',' + Y(c)).join(' ')}" fill="none" stroke="#fff" stroke-width="2.6" stroke-dasharray="0 6" stroke-linecap="round"/><polygon class="alvo" points="${poly(aim, S - 2)}"/>`;
   // células de onde um predador à vista pega você
-  if (!end) h = C.map((_, c) => c).filter(c => !WALL.has(c) && now.e.some((e, i) => !veil.has('e' + i) && shown(now, e, now.oe[i]) && c !== e && dist(e, c) <= reachOf(now, i))).map(c => `<polygon points="${poly(c, S - 1.6)}" fill="#ff3b1f" fill-opacity=".2" stroke="#ff6a4d" stroke-opacity=".6" stroke-width="1.3"/>`).join('') + h;
+  if (!end) h = C.map((_, c) => c).filter(c => !WALL.has(c) && now.e.some((e, i) => !veil.has('e' + i) && shown(now, e, now.oe[i]) && c !== e && alcanca(e, c, reachOf(now, i)))).map(c => `<polygon points="${poly(c, S - 1.6)}" fill="#ff3b1f" fill-opacity=".2" stroke="#ff6a4d" stroke-opacity=".6" stroke-width="1.3"/>`).join('') + h;
   // onde um parceiro foi pego
   h += now.grave.filter(c => c >= 0).map(GRAVE).join('');
   $('marks').innerHTML = h;
@@ -1593,7 +1595,7 @@ function draw(shot) {
 // conselho curto, só com o que o jogador sabe
 function advice() {
   const g = guide(); if (g) return g;
-  const now = moves(s).out, foe = s.e.flatMap((e, k) => shown(s, e, s.oe[k]) ? [[e, reachOf(s, k)]] : []); if (s.m.some((m, i) => s.called[i] && now.includes(m) && foe.some(([e, z]) => dist(e, m) <= z))) return 'É possível chegar ao parceiro antes do predador. Toque nele duas vezes!';
+  const now = moves(s).out, foe = s.e.flatMap((e, k) => shown(s, e, s.oe[k]) ? [[e, reachOf(s, k)]] : []); if (s.m.some((m, i) => s.called[i] && now.includes(m) && foe.some(([e, z]) => alcanca(e, m, z)))) return 'É possível chegar ao parceiro antes do predador. Toque nele duas vezes!';
   const worst = Math.max(0, ...s.oe.map(o => o && !o.wait && o.prey < 0 ? o.b : 0)), chased = s.oe.some(o => o && o.prey >= 0 && s.m[o.prey] >= 0), see = s.m.map((m, i) => sees(s, m) ? i : -1).filter(i => i >= 0), ok = see.filter(i => s.called[i]);
   if (s.oe.some(o => o?.busca)) return `Um predador procura você. Fique a mais de ${RULES.hunt} células dele para que ele desista.`;
   if (s.oe.some(o => o?.vagem)) return 'Um predador caminha para onde a vagem estalou. Afaste-se.';
@@ -1688,7 +1690,7 @@ function tap(c) {
   const m = moves(s);
   if (m.out.includes(c)) { if (c === aim) return act(m.path(c)); aim = c; pick = false; msg = presa ? 'Toque de novo para caçar este ser menor.' : about ? about + ' Toque de novo para escolher este parceiro.' : m.path(c).some(x => s.pod.includes(x)) ? 'Há vagens secas neste caminho. Se você pisar, elas estalam, e os predadores a até 4 células ouvem. Toque de novo para andar.' : 'Toque de novo para andar até ali.'; return draw(); }
   if (pick || aim >= 0) { pick = false; aim = -1; msg = advice(); return draw(); }
-  msg = WALL.has(c) ? 'As pedras fecham o caminho. Dê a volta.' : s.m.some((m, i) => m === c && sees(s, c) && !s.called[i]) ? 'Ele ainda não ouviu o seu chamado. Chame primeiro.' : s.e.some((e, k) => shown(s, e, s.oe[k]) && dist(e, c) <= reachOf(s, k)) ? 'Perigo: ali o predador alcança você.' : `Você anda até ${s.body.walk} células por turno, até a célula destacada.`; draw();
+  msg = WALL.has(c) ? 'As pedras fecham o caminho. Dê a volta.' : s.m.some((m, i) => m === c && sees(s, c) && !s.called[i]) ? 'Ele ainda não ouviu o seu chamado. Chame primeiro.' : s.e.some((e, k) => shown(s, e, s.oe[k]) && alcanca(e, c, reachOf(s, k))) ? 'Perigo: ali o predador alcança você.' : `Você anda até ${s.body.walk} células por turno, até a célula destacada.`; draw();
 }
 // virada: a noite fecha, o mundo seguinte é pintado e só então a névoa aparece
 let turning = false;
@@ -1750,10 +1752,12 @@ const news = () => { const n = NEWS[ph]; if (!n || day) return; $('intro-n').tex
 // ---------- Floresta do dia ----------
 const seeded = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const two = n => String(n).padStart(2, '0'), today = () => { const d = new Date(); return { key: `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`, label: `${two(d.getDate())}/${two(d.getMonth() + 1)}`, n: Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5) }; };
+// muda quando uma regra muda: uma partida pela metade não pode ser refeita com outra regra
+const REGRA = 2;
 const DAYKEY = 'noite-na-floresta-2-dia', points = (win, energy, songs) => win ? 100 + 10 * Math.max(0, energy) - 5 * songs : 0;
-let dayMem = null; const readDay = () => { let v = dayMem; try { v = JSON.parse(localStorage.getItem(DAYKEY)) || v; } catch {} return v?.key === today().key ? v : null; }, writeDay = v => { dayMem = v; try { localStorage.setItem(DAYKEY, JSON.stringify(v)); } catch {} };
+let dayMem = null; const readDay = () => { let v = dayMem; try { v = JSON.parse(localStorage.getItem(DAYKEY)) || v; } catch {} return v?.key === today().key && (v.pts !== undefined || v.regra === REGRA) ? v : null; }, writeDay = v => { dayMem = v; try { localStorage.setItem(DAYKEY, JSON.stringify(v)); } catch {} };
 // vale a primeira tentativa: as jogadas ficam guardadas, e fechar a página não recomeça
-const saveDay = () => { if (!day.practice) writeDay({ key: day.key, log }); };
+const saveDay = () => { if (!day.practice) writeDay({ key: day.key, regra: REGRA, log }); };
 function finishDay() { const r = { key: day.key, log, win: end === 'win', turns, songs, energy: Math.max(0, s.energy), end, pts: points(end === 'win', s.energy, songs) }; if (!day.practice) writeDay(r); showDay(r, day.practice); }
 let card = null; // imagem do resultado, pronta antes do toque: o iPhone só deixa enviar direto do toque
 function showDay(r, practice) {

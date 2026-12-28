@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Noite na Floresta</title>
-<meta name="description" content="Jogo de lógica: cante na névoa, encontre um parceiro e fuja do predador.">
+<meta name="description" content="Jogo de lógica: chame na névoa, encontre um parceiro e fuja do predador.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0b0a18">
 <meta name="apple-mobile-web-app-title" content="Noite na Floresta">
-<meta property="og:title" content="Noite na Floresta"><meta property="og:description" content="Cante na névoa, encontre um parceiro e fuja do predador."><meta property="og:type" content="website">
+<meta property="og:title" content="Noite na Floresta"><meta property="og:description" content="Chame na névoa, encontre um parceiro e fuja do predador."><meta property="og:type" content="website">
 <link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png"><link rel="manifest" href="manifest.webmanifest">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -163,26 +163,26 @@ var ABRE = (function () {
 <dialog id="linha" aria-labelledby="li-t"><canvas id="rito" aria-hidden="true"></canvas><div id="li-fim" aria-live="polite"><h2 id="li-t"></h2><div id="li-fita"></div><p id="li-p"></p><button class="main" id="li-go" hidden></button></div><i id="li-luz" aria-hidden="true"></i></dialog>
 <dialog id="intro"><p id="intro-n"></p><h2 id="intro-t"></h2><p id="intro-p"></p><div id="intro-g"></div><div class="row"><button class="main" id="intro-go">Entendi</button></div></dialog>
 <dialog id="menu"><h2>Noite na Floresta</h2><div class="stack"><button class="main" id="m-play"></button>
-<button id="m-day">Floresta do dia</button><p>Desafio diário, igual para todos os jogadores. Compare com seus amigos.</p>
+<button id="m-day">Desafio diário</button><p>Um cenário novo todos os dias, igual para todos.</p>
 <div class="two"><button id="help">Regras</button><button id="credits">Créditos</button><button id="m-music" aria-pressed="true"></button><button id="m-sound">Testar som</button></div><p id="sound-say" aria-live="polite" hidden></p>
-<button id="m-first">Começar outra linhagem (geração 1)</button><button id="m-poster">Voltar ao pôster</button><a id="m-novo" href="3/" hidden>Testar a versão 3.0</a><a id="m-old" href="1/" hidden>Jogar a versão 1</a></div></dialog>
-<dialog id="creditos"><h2>Créditos</h2><p>Criação e desenvolvimento: <b>Bruno Accioly</b></p><p>Música: “Gravidade baixa”, composta para este jogo.</p><p>Feito com a ajuda do Claude, da Anthropic: programação, desenhos, música e testes.</p><p>Letras: Alegreya Sans, de Juan Pablo del Peral, Smythe, de Vernon Adams, e Caesar Dressing, da Open Window. Licença livre SIL OFL 1.1.</p><p>Versão 2.7<br>Noite na Floresta © 2026 Bruno Accioly</p><div class="row"><button class="main" id="cr-ok">Voltar</button></div></dialog>
+<button id="m-first">Começar outra linhagem (geração 1)</button><button id="m-poster">Voltar ao pôster</button><a id="m-novo" href="3/" hidden>Testar a versão 3</a><a id="m-old" href="1/" hidden>Jogar a versão 1</a></div></dialog>
+<dialog id="creditos"><h2>Créditos</h2><p>Criação e desenvolvimento: <b>Bruno Accioly</b></p><p>Música: “Gravidade baixa”, composta para este jogo.</p><p>Feito com a ajuda do Claude, da Anthropic: programação, desenhos, música e testes.</p><p>Letras: Alegreya Sans, de Juan Pablo del Peral, Smythe, de Vernon Adams, e Caesar Dressing, da Open Window. Licença livre SIL OFL 1.1.</p><p>Versão 2.8<br>Noite na Floresta © 2026 Bruno Accioly</p><div class="row"><button class="main" id="cr-ok">Voltar</button></div></dialog>
 <dialog id="day"><h2 id="day-t"></h2><p id="day-p"></p><div id="day-fila"></div><img id="day-img" alt="Cartão com o resultado de hoje" hidden><div class="row"><button class="main" id="share">Enviar resultado</button><button id="again-day">Treinar de novo</button><button id="day-menu">Menu</button></div></dialog>
 <dialog id="rules"><h2>Leis da Noite</h2>
 <ul class="leis"><li><span class="peca" data-peca="you"></span><span><b>Você</b> está só. Encontre um parceiro antes que a energia termine.</span></li>
-<li><span class="peca" data-peca="mate"></span><span><b>O parceiro</b> se esconde na névoa. Cante, e quem ouvir caminha em sua direção.</span></li>
+<li><span class="peca" data-peca="mate"></span><span><b>O parceiro</b> se esconde na névoa. Chame, e quem ouvir caminha em sua direção.</span></li>
 <li><span class="peca" data-peca="foe"></span><span><b>O predador</b> ouve o mesmo chamado. Se ele alcançar você, a noite acaba.</span></li>
 <li><span class="peca" data-peca="nectar"></span><span><b>O néctar</b> restaura parte da energia de quem passa por ele.</span></li>
 <li class="mais"><span class="peca" data-peca="vagem"></span><span><b>As vagens secas</b> estalam quando você pisa nelas. Os predadores a até 4 células ouvem e vão atrás do barulho. Os parceiros não se confundem.</span></li><li class="mais"><span class="peca" data-peca="menor"></span><span><b>O ser menor</b> aparece da geração 7 em diante, e o caçador é você. Ele pia na névoa a cada três turnos, foge devagar e dá 4 de energia a quem o alcança.</span></li></ul>
-<p class="lema">Cantar é arriscar a vida; calar é arriscar o futuro.</p>
+<p class="lema">Chamar é arriscar a vida; calar é arriscar o futuro.</p>
 <div class="mais"><h3>Como se joga</h3>
 <p>Encontre um parceiro antes que a energia termine. Pode haver mais de um na floresta, e basta encontrar um. A névoa cobre o que você ainda não conhece e se dissipa por onde você passa. Você enxerga a 3 células (5 com Olhos atentos).</p>
-<p>Em cada turno, ande até 2 células (3 com Passo largo) ou cante. Quem ouvir responde, espera um turno e então caminha em sua direção.</p>
+<p>Em cada turno, ande até 2 células (3 com Passo largo) ou faça um chamado. Quem ouvir responde, espera um turno e então caminha em sua direção.</p>
 <table><thead><tr><th>Ouviu</th><th>Distância</th><th>Sabe de onde veio?</th><th>Anda</th></tr></thead><tbody>
 <tr><th>Forte</th><td>1 ou 2</td><td>Exatamente</td><td>Parceiro 2, predador 3</td></tr>
 <tr><th>Médio</th><td>3 ou 4</td><td>Quase, erra até 1 célula</td><td>2</td></tr>
 <tr><th>Fraco</th><td>5 ou 6</td><td>Só uma ideia, erra até 3</td><td>1</td></tr></tbody></table>
-<p>Mais longe do que isso, ninguém ouve. Com Canto forte, as distâncias passam a ser até 2, até 5 e até 8 células. O predador alcança você quando chega a uma célula ao lado (o Vigia, a 2 células): as células vermelhas mostram esse alcance. Só é possível escolher uma delas para chegar a um parceiro que já ouviu o seu chamado, porque o encontro acontece antes da vez do predador. Se um predador aparecer durante a caminhada, você continua até a célula escolhida.</p>
+<p>Mais longe do que isso, ninguém ouve. Com Chamado forte, as distâncias passam a ser até 2, até 5 e até 8 células. O predador alcança você quando chega a uma célula ao lado (o Vigia, a 2 células): as células vermelhas mostram esse alcance. Só é possível escolher uma delas para chegar a um parceiro que já ouviu o seu chamado, porque o encontro acontece antes da vez do predador. Se um predador aparecer durante a caminhada, você continua até a célula escolhida.</p>
 <p>Quem responde brilha através da névoa enquanto caminha. Depois some e deixa uma sombra no último lugar em que foi visto. Arraste a floresta para olhar em volta, ou toque no ícone do mapa para ver tudo de longe. Com dois dedos você aproxima e afasta. O cadeado trava esse zoom, e o botão abaixo dele volta ao automático.</p>
 <p>Da geração 2 em diante, o predador que chega ao lugar do som e não encontra ninguém ainda procura: por até 3 turnos, persegue quem estiver a até 5 células dele, 2 células por turno. Afaste-se mais do que isso, e ele desiste.</p><p>Da geração 5 em diante, os predadores também ouvem a resposta dos parceiros, que alcança 5 células e soa um pouco mais baixa que o seu chamado. Quando ouvem os dois, ficam confusos e escolhem um, com mais chance para o som mais forte. O parceiro desvia dos predadores que rosnaram, sem deixar de caminhar em sua direção. Só corre risco o parceiro que já respondeu. Se eles alcançarem o último, a linhagem termina.</p>
 <h3>Tipos de predador</h3><ul id="foe-list"></ul><h3>O que a prole herda</h3><p>O símbolo de um parceiro mostra a característica dele. Cada encontro guarda uma na fita da linhagem, sem efeito imediato. No terceiro encontro a espécie muda: vence a característica que mais se repetiu e, se as três forem diferentes, você escolhe. A mudança aparece no corpo e vale para as gerações seguintes.</p><ul id="trait-list"></ul><p style="margin-top:12px">Na natureza a herança mistura muitos genes dos dois pais. E as mudanças levam muito mais do que três gerações. Aqui tudo foi simplificado para o jogo.</p></div>
@@ -217,7 +217,7 @@ const RULES = {
 // [F] licença do jogo: na natureza a herança mistura muitos genes dos dois lados; aqui passa inteira.
 const TRAITS = {
   folego: { name: 'Fôlego', agora: 'começa cada geração com 3 de energia a mais', up: 'começa com 3 de energia a mais', down: 'cada néctar restaura só 1', energy: 3, body: { nectar: 1 } },
-  canto: { name: 'Canto forte', agora: 'é ouvida a até 8 células', up: 'o chamado alcança 8 células', down: 'cada canto gasta 2 de energia, e os predadores ouvem de mais longe', energy: 0, body: { bands: [2, 5, 8], song: 2 } },
+  canto: { name: 'Chamado forte', agora: 'é ouvida a até 8 células', up: 'o chamado alcança 8 células', down: 'cada chamado gasta 2 de energia, e os predadores ouvem de mais longe', energy: 0, body: { bands: [2, 5, 8], song: 2 } },
   olhos: { name: 'Olhos atentos', agora: 'enxerga a 5 células e dissipa mais névoa', up: 'enxerga a 5 células e dissipa mais névoa', down: 'começa com 1 de energia a menos', energy: -1, body: { sight: 5 } },
   passo: { name: 'Passo largo', agora: 'anda até 3 células por turno', up: 'anda até 3 células por turno', down: 'começa com 3 de energia a menos', energy: -3, body: { walk: 3 } },
 };
@@ -593,7 +593,7 @@ const RESULTADO = (() => {
   "pego": "<circle cx=\"50\" cy=\"50\" r=\"50\" fill=\"url(#bR)\"/><path d=\"M50 31L64.7 39.5L64.7 56.5L50 65L35.3 56.5L35.3 39.5Z\" stroke-linejoin=\"round\" fill=\"url(#gV)\" stroke=\"#d6ffe4\" stroke-width=\"2.5\"/><path d=\"M36 97C-4 82-6 24 45 4C27 25 23 52 41 75C45 82 43 92 36 97Z\" fill=\"url(#gR)\"/><path d=\"M24.500 32L37 37L23.500 43ZM24 49L38 51L27.500 59.500Z\" fill=\"#fff1e6\"/><g transform=\"matrix(-1 0 0 1 100 0)\"><path d=\"M36 97C-4 82-6 24 45 4C27 25 23 52 41 75C45 82 43 92 36 97Z\" fill=\"url(#gR)\"/><path d=\"M24.500 32L37 37L23.500 43ZM24 49L38 51L27.500 59.500Z\" fill=\"#fff1e6\"/></g>",
   "energia": "<circle cx=\"68\" cy=\"18\" r=\"26\" fill=\"url(#bA)\"/><path d=\"M55.6 10.2L81.6 25.3\" fill=\"none\" stroke=\"#ffd24a\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1\" /><path d=\"M87.2 35.0L87.2 65.0\" fill=\"none\" stroke=\"#6b5c96\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1\" /><path d=\"M81.6 74.7L55.6 89.8\" fill=\"none\" stroke=\"#6b5c96\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1\" /><path d=\"M44.4 89.8L18.4 74.7\" fill=\"none\" stroke=\"#6b5c96\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1\" /><path d=\"M12.8 65.0L12.8 35.0\" fill=\"none\" stroke=\"#6b5c96\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1\" /><path d=\"M18.4 25.3L44.4 10.2\" fill=\"none\" stroke=\"#6b5c96\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1\" /><path d=\"M50 29L68.2 39.5L68.2 60.5L50 71L31.8 60.5L31.8 39.5Z\" stroke-linejoin=\"round\" fill=\"#1b3a34\" stroke=\"#4f8a70\" stroke-width=\"3\" stroke-dasharray=\"6 5\"/>"
 };
-  const NOMES = { andar: 'andou', cantar: 'cantou', encontro: 'encontrou o parceiro', pego: 'foi pego pelo predador', energia: 'ficou sem energia' };
+  const NOMES = { andar: 'andou', cantar: 'chamou', encontro: 'encontrou o parceiro', pego: 'foi pego pelo predador', energia: 'ficou sem energia' };
   const folha = (nome, px) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -3 106 106" width="${px}" height="${px}"><defs>${DEFS}</defs>${DESENHOS[nome]}</svg>`;
   const url = (nome, px = 212) => 'data:image/svg+xml,' + encodeURIComponent(folha(nome, px));
   const fim = r => r.win ? 'encontro' : r.end === 'caught' ? 'pego' : 'energia';
@@ -610,7 +610,7 @@ const RESULTADO = (() => {
     let f = g.createLinearGradient(0, 0, 0, H); f.addColorStop(0, '#2c1a3f'); f.addColorStop(.6, '#1d1436'); f.addColorStop(1, '#130d24'); g.fillStyle = f; g.fillRect(0, 0, L, H);
     if (arte) { const h = L * arte.naturalHeight / arte.naturalWidth; g.drawImage(arte, 0, 0, L, h); f = g.createLinearGradient(0, h * .6, 0, h); f.addColorStop(0, '#25183d00'); f.addColorStop(1, '#25183d'); g.fillStyle = f; g.fillRect(0, h * .6, L, h * .4 + 1); f = g.createLinearGradient(0, h, 0, h + 220); f.addColorStop(0, '#25183d'); f.addColorStop(1, '#25183d00'); g.fillStyle = f; g.fillRect(0, h, L, 220); }
     const t = (s, y, px, cor, fam) => { g.font = `${px}px ${fam}`; g.fillStyle = cor; g.fillText(s, 60, y, L - 120); }, S = 'Smythe, Georgia, serif', A = '"Alegreya Sans", system-ui, sans-serif';
-    t('Noite na Floresta', 565, 80, '#f3ecdf', S); t(`Floresta do dia, ${dia}`, 625, 42, '#c4bad2', A);
+    t('Noite na Floresta', 565, 80, '#f3ecdf', S); t(`Desafio diário, ${dia}`, 625, 42, '#c4bad2', A);
     t(r.win ? `${r.pts} pontos` : 'A floresta venceu', 775, 138, r.win ? '#ffd24a' : '#ff8a6e', S); t(frase(r), 838, 46, '#f3ecdf', A);
     // maior tamanho em que todas as jogadas cabem no quadro
     const X = 60, Y = 885, W = L - 120, Q = 405, n = lista.length; let cols = 1, lado = 0;
@@ -1369,15 +1369,15 @@ const $ = id => document.getElementById(id), S = 24, W = Math.sqrt(3) * S;
 const X = c => W * (C[c][0] + C[c][1] / 2), Y = c => 1.5 * S * C[c][1];
 const NEWS = {
   0: ['Você está sozinho na floresta', '“Se há uma coisa que a história da evolução nos ensinou, é que a vida não pode ser contida. A vida se liberta, se expande para novos territórios e rompe barreiras. [...] A vida encontra um meio.”', 'Começar', 'Jurassic Park, 1993'],
-  1: ['Próximas gerações', 'Você encontrou um parceiro e possibilitou a sobrevivência da sua espécie por mais uma geração. Agora é a vez da sua prole sobreviver. Mas tome cuidado: na floresta também existem predadores. Eles ouvem o mesmo canto e podem te perseguir no turno seguinte. Quem chega ao lugar do chamado e não encontra ninguém ainda procura por perto. Cantar é arriscar a vida; calar é arriscar o futuro.'],
-  2: ['A energia tem limites', 'Cada canto e/ou cada caminhada gastam energia. Quando ela termina, a geração se perde. A névoa esconde cristais de néctar, que restauram parcelas de energia para quem passa por eles. Cuidado com as vagens secas: elas estalam quando você pisa, e os predadores próximos vão atrás do barulho.'],
+  1: ['Próximas gerações', 'Você encontrou um parceiro e possibilitou a sobrevivência da sua espécie por mais uma geração. Agora é a vez da sua prole sobreviver. Mas tome cuidado: na floresta também existem predadores. Eles ouvem o mesmo chamado e podem te perseguir no turno seguinte. Quem chega ao lugar do chamado e não encontra ninguém ainda procura por perto. Chamar é arriscar a vida; calar é arriscar o futuro.'],
+  2: ['A energia tem limites', 'Cada chamado e/ou cada caminhada gastam energia. Quando ela termina, a geração se perde. A névoa esconde cristais de néctar, que restauram parcelas de energia para quem passa por eles. Cuidado com as vagens secas: elas estalam quando você pisa, e os predadores próximos vão atrás do barulho.'],
   3: ['Cada um é de um jeito', 'A sua espécie mudou, e os parceiros continuam trazendo características diferentes (toque em cada um para saber mais). Mas os predadores também evoluem:'],
   4: ['O parceiro também corre risco', 'Os predadores estão atentos a tudo. Eles ouvem seu chamado, assim como a resposta dos parceiros. Mas, quando ouvem os dois, podem ficar confusos: vão atrás do seu chamado ou da resposta. O parceiro sabe do risco e caminha em sua direção, atento para desviar do predador. Se eles alcançarem um, procure outro. Se era o último, a linhagem termina.'],
-  5: ['Ninguém fica parado', 'Nesta geração, quem não ouviu o canto passeia ao acaso. A sombra mostra onde alguém foi visto, mas ele pode já não estar lá.'],
+  5: ['Ninguém fica parado', 'Nesta geração, quem não ouviu o chamado passeia ao acaso. A sombra mostra onde alguém foi visto, mas ele pode já não estar lá.'],
   6: ['O labirinto', 'Cenário em que as pedras formam corredores. O chamado passa por cima delas, mas ninguém passa. Quem ouviu pode demorar mais para chegar, inclusive os predadores. Agora você também caça: seres menores piam na névoa, e quem alcança um deles ganha 4 de energia.'],
   7: ['Os vigias', 'Cenário só com vigias. Eles andam pouco, mas alcançam você a 2 células de distância. Contorne de longe.'],
-  8: ['Vozes distantes', 'Os parceiros estão longe. Quem ouve fraco caminha devagar e se confunde sobre a origem do chamado. Escolha bem de onde cantar. E um predador novo não precisa ouvir nada para te encontrar:'],
-  9: ['Os corredores', 'Cenário só com corredores. Eles chegam depressa, mas se confundem com um chamado distante. Cante e saia do lugar.'],
+  8: ['Vozes distantes', 'Os parceiros estão longe. Quem ouve fraco caminha devagar e se confunde sobre a origem do som. Escolha bem de onde chamar. E um predador novo não precisa ouvir nada para te encontrar:'],
+  9: ['Os corredores', 'Cenário só com corredores. Eles chegam depressa, mas se confundem com um chamado distante. Chame e saia do lugar.'],
   10: ['A fome', 'Você nasceu com pouca energia, mas a névoa esconde mais cristais de néctar. Cada passo conta.'],
   11: ['Só resta um', 'Há um único parceiro nesta floresta. Se os predadores o alcançarem, a linhagem termina.'],
   12: ['Passos na névoa', 'Há mais predadores, e ninguém fica parado. O que você viu há pouco já pode ter mudado.'],
@@ -1520,7 +1520,7 @@ function begin(other = true) {
   // cada parceiro traz uma característica que a espécie ainda não ganhou
   const livres = Object.keys(TRAITS).filter(k => !genes.includes(k)).sort(() => Math.random() - .5); traits = day || !livres.length ? [] : s.m.map((_, i) => livres[i % livres.length]); prox = null;
   last = { m: s.m.map(() => -1), e: s.e.map(() => -1) }; pts0 = []; peek = false; known = new Set(); lift(s.p); veil.clear(); aim = -1; pick = busy = wide = false; end = ''; turns = 0; heard = null; pan = [0, 0]; SONGBOX();
-  moved = sang = false; msg = day && !day.practice ? 'Vale a primeira tentativa: o encontro soma 100 pontos, cada energia restante soma 10 e cada canto tira 5.' : guide() || (P().roam ? 'Nesta geração, quem não ouve passeia. ' : '') + 'Toque no seu personagem para cantar, ou toque na célula destacada para andar.'; build(); vivo(); FESTA.troca(); map = false; $('stage').classList.add('jump'); draw(); $('stage').getBoundingClientRect(); $('stage').classList.remove('jump');
+  moved = sang = false; msg = day && !day.practice ? 'Vale a primeira tentativa: o encontro soma 100 pontos, cada energia restante soma 10 e cada chamado tira 5.' : guide() || (P().roam ? 'Nesta geração, quem não ouve passeia. ' : '') + 'Toque no seu personagem para chamar, ou toque na célula destacada para andar.'; build(); vivo(); FESTA.troca(); map = false; $('stage').classList.add('jump'); draw(); $('stage').getBoundingClientRect(); $('stage').classList.remove('jump');
 }
 function build() {
   // cor lisa até o chão pintado ficar pronto
@@ -1562,7 +1562,7 @@ function draw(shot) {
   const now = shot || s, can = !busy && !end, mv = can && !pick ? moves(s) : { out: [] };
   const lit = c => dist(c, now.p) <= now.body.sight;
   document.querySelectorAll('.cell').forEach(el => { const c = +el.dataset.c, me = c === s.p, go = !busy && (me || mv.out.includes(c)); el.classList.toggle('go', go); el.classList.toggle('dim', !end && !lit(c)); el.classList.toggle('off', !end && !known.has(c));
-    if (go) { el.setAttribute('tabindex', 0); el.setAttribute('role', 'button'); el.setAttribute('aria-label', me ? pick ? 'Cantar agora' : 'Cantar' : `${c === aim ? 'Confirmar: andar' : 'Andar'} para a linha ${C[c][1] + R + 1}, coluna ${C[c][0] + Math.min(R, R + C[c][1]) + 1}`); } else ['tabindex', 'role', 'aria-label'].forEach(a => el.removeAttribute(a)); });
+    if (go) { el.setAttribute('tabindex', 0); el.setAttribute('role', 'button'); el.setAttribute('aria-label', me ? pick ? 'Chamar agora' : 'Chamar' : `${c === aim ? 'Confirmar: andar' : 'Andar'} para a linha ${C[c][1] + R + 1}, coluna ${C[c][0] + Math.min(R, R + C[c][1]) + 1}`); } else ['tabindex', 'role', 'aria-label'].forEach(a => el.removeAttribute(a)); });
   let h = '';
   const rock = c => WALL.has(c) && (!!end || known.has(c)); $('rocks').innerHTML = `<path d="${edge(rock, S - 1.3)}" stroke="#fff3df" stroke-width="2.4" stroke-linecap="round"/>` + [...WALL].filter(rock).map(c => `<path d="M${X(c) - 9.5} ${Y(c) + 7}l7-14 5 7 4-4 5 11z" fill="#5d5464" class="pico"/>`).join('');
   $('nec').innerHTML = now.nec.filter(c => end || known.has(c)).map(c => `<image href="${ART['nectar-parado']}" x="${X(c) - 20}" y="${Y(c) - 22}" width="40" height="40" opacity="${end || lit(c) ? 1 : .6}"/>`).join('');
@@ -1580,7 +1580,7 @@ function draw(shot) {
   const see = (t, i, c, o) => { if (c < 0) { last[t][i] = -1; $('t-' + t + i).querySelector('.glow').style.display = 'none'; return [false, -1]; } const on = !!end || !veil.has(t + i) && shown(now, c, o), old = last[t][i], v = on ? c : old >= 0 && lit(old) ? -1 : old; last[t][i] = v; $('t-' + t + i).querySelector('.glow').style.display = on && !end && !lit(c) ? '' : 'none'; return [on, v]; };
   now.x.forEach((c, i) => { if (c < 0) { $('t-x' + i).style.opacity = 0; return; } const on = !!end || sees(now, c); put('t-x' + i, c, on, 0, now.xl[i]); });
   put('t-p', now.p, true, both ? -15 : 0); $('ser').style.transform = $('t-p').style.transform; now.m.forEach((m, i) => { const [on, v] = see('m', i, m, now.om[i]); put('t-m' + i, m, on, both && m === now.p ? 15 : 0, v); $('t-m' + i).querySelector('.hunt').style.display = !end && on && now.oe.some((o, k) => o && o.prey === i && !veil.has('e' + k)) ? '' : 'none'; $('t-m' + i).classList.toggle('call', can && s.called[i] && mv.out.includes(m)); }); now.e.forEach((e, k) => { const [on, v] = see('e', k, e, now.oe[k]); put('t-e' + k, e, on, 0, v); $('t-e' + k).querySelector('.alert').style.display = on && now.oe[k] && !end ? '' : 'none'; });
-  $('ring').innerHTML = ring(); $('energy').textContent = Math.max(0, s.energy); $('bar').innerHTML = Array.from({ length: Math.max(full, s.energy) }, (_, i) => `<i${i < s.energy ? ' class="on"' : ''}></i>`).join(''); $('bar').classList.toggle('low', s.energy <= 3); $('place').textContent = WORLDS[mundo()].name; $('phase').textContent = day ? 'Floresta do dia' : `Geração ${ph + 1} de ${PHASES.length}`; $('level').hidden = !!day; $('level').textContent = day ? '' : `Dificuldade ${PHASES[ph].nivel}`; $('genes').innerHTML = s.genes.map(g => `<span title="${TRAITS[g].name}">${glyph(g)}${s.genes.length < 3 ? TRAITS[g].name : ''}</span>`).join('') + (day || s.genes.length >= GENES ? '' : `<span class="fita" role="img" aria-label="Fita da linhagem: ${fita.length} de ${FITA} encontros">Linhagem ${Array.from({ length: FITA }, (_, i) => `<b${fita[i] ? ` style="color:${COR[fita[i]][0]}"` : ''}>${fita[i] ? glyph(fita[i]) : ''}</b>`).join('')}</span>`); $('genes').hidden = !$('genes').innerHTML;
+  $('ring').innerHTML = ring(); $('energy').textContent = Math.max(0, s.energy); $('bar').innerHTML = Array.from({ length: Math.max(full, s.energy) }, (_, i) => `<i${i < s.energy ? ' class="on"' : ''}></i>`).join(''); $('bar').classList.toggle('low', s.energy <= 3); $('place').textContent = WORLDS[mundo()].name; $('phase').textContent = day ? 'Desafio diário' : `Geração ${ph + 1} de ${PHASES.length}`; $('level').hidden = !!day; $('level').textContent = day ? '' : `Dificuldade ${PHASES[ph].nivel}`; $('genes').innerHTML = s.genes.map(g => `<span title="${TRAITS[g].name}">${glyph(g)}${s.genes.length < 3 ? TRAITS[g].name : ''}</span>`).join('') + (day || s.genes.length >= GENES ? '' : `<span class="fita" role="img" aria-label="Fita da linhagem: ${fita.length} de ${FITA} encontros">Linhagem ${Array.from({ length: FITA }, (_, i) => `<b${fita[i] ? ` style="color:${COR[fita[i]][0]}"` : ''}>${fita[i] ? glyph(fita[i]) : ''}</b>`).join('')}</span>`); $('genes').hidden = !$('genes').innerHTML;
   $('board').setAttribute('aria-label', `Floresta. Energia ${s.energy}`);
   $('msg').textContent = msg; $('go').hidden = !end || busy; $('go').textContent = day ? 'Ver meus pontos' : end === 'win' ? ph < PHASES.length - 1 ? 'Próxima geração' : 'Começar outra linhagem' : 'Tentar outra noite';
   const bars = n => `<i>${[5, 9, 14].map((z, i) => `<u style="height:${z}px" class="${i < n ? 'on' : ''}"></u>`).join('')}</i>`;
@@ -1601,19 +1601,19 @@ function advice() {
   if (worst === 2) return 'Um predador caminha para perto de onde veio o seu chamado. Afaste-se.';
   if (chased) return 'Um predador está perseguindo o parceiro com o círculo vermelho, que vai tentar desviar.';
   if (ok.length) return ok.some(i => moves(s).out.includes(s.m[i])) ? 'O parceiro está à vista. Toque nele duas vezes.' : 'O parceiro está à vista. Vá ao encontro dele.';
-  if (see.length) return 'Há um parceiro à vista, mas ele ainda não ouviu o seu chamado. Cante!';
-  if (s.e.some((e, k) => FOES[s.k[k]].nose && sees(s, e))) return 'O Farejador sente o seu cheiro. Afaste-se dele, mesmo sem cantar.';
-  if (s.e.some(e => sees(s, e))) return 'Predador à vista! Não cante perto dele.';
+  if (see.length) return 'Há um parceiro à vista, mas ele ainda não ouviu o seu chamado. Chame!';
+  if (s.e.some((e, k) => FOES[s.k[k]].nose && sees(s, e))) return 'O Farejador sente o seu cheiro. Afaste-se dele, mesmo sem chamar.';
+  if (s.e.some(e => sees(s, e))) return 'Predador à vista! Não chame perto dele.';
   if (s.x.some(x => x >= 0 && sees(s, x))) return `Há um ser menor à vista. Alcance-o para ganhar ${RULES.prey} de energia.`;
   if (s.om.some(o => o && !o.wait)) return 'O parceiro vai caminhar em sua direção logo depois da sua próxima jogada.';
-  return s.called.some((x, i) => x && s.m[i] >= 0) ? 'Vá até onde o parceiro foi visto, ou cante de novo.' : 'Ande para dissipar a névoa e cante de outro lugar.';
+  return s.called.some((x, i) => x && s.m[i] >= 0) ? 'Vá até onde o parceiro foi visto, ou chame de novo.' : 'Ande para dissipar a névoa e chame de outro lugar.';
 }
 // a primeira fase ensina um gesto de cada vez
 function guide() {
-  if (ph || day) return ''; if (!sang) return moved ? 'Executar o “chamado”: toque no seu personagem.' : 'Para encontrar o seu parceiro, você tem duas opções: cantar, tocando no seu personagem, ou se mover, tocando na célula destacada.';
+  if (ph || day) return ''; if (!sang) return moved ? 'Executar o “chamado”: toque no seu personagem.' : 'Para encontrar o seu parceiro, você tem duas opções: fazer um chamado, tocando no seu personagem, ou se mover, tocando na célula destacada.';
   if (!s.called.some(Boolean)) return '';
   if (!moved) return 'Alguém respondeu! Agora vá ao encontro: toque na célula destacada e toque de novo para confirmar a movimentação.';
-  if (s.m.some((m, i) => s.called[i] && sees(s, m))) return ''; return 'A névoa se dissipa por onde você passa. Cada canto e/ou cada caminhada gastam 1 de energia.';
+  if (s.m.some((m, i) => s.called[i] && sees(s, m))) return ''; return 'A névoa se dissipa por onde você passa. Cada chamado e/ou cada caminhada gastam 1 de energia.';
 }
 async function act(path) {
   const id = run, live = () => id === run; busy = true; pick = map = false; pan = [0, 0]; aim = -1; turns++; log.push(path ? path.at(-1) : -1); if (!path) songs++; s.energy -= cost(s, path ? 0 : -1); if (day) saveDay(); msg = ''; heard = null; let extra = '';
@@ -1684,11 +1684,11 @@ function tap(c) {
   const presa = s.x.some(x => x === c && sees(s, x)), who = s.m.findIndex((m, i) => m === c && shown(s, m, s.om[i])), foe = s.e.findIndex((e, i) => e === c && shown(s, e, s.oe[i])), about = who >= 0 && traits[who] ? `${TRAITS[traits[who]].name}: ${TRAITS[traits[who]].up}; ${TRAITS[traits[who]].down}.` : foe >= 0 && FOES[s.k[foe]].about ? `${FOES[s.k[foe]].name}: ${FOES[s.k[foe]].about}.` : presa ? `Ser menor: quem chega até ele ganha ${RULES.prey} de energia. Ele foge quando você está perto.` : '';
   if (about && !moves(s).out.includes(c)) { pick = false; aim = -1; msg = about; return draw(); }
   if (!known.has(c)) { msg = 'A névoa cobre esse lugar. Ande para dissipá-la.'; pick = false; aim = -1; return draw(); }
-  if (c === s.p) { pan = [0, 0]; map = false; if (pick) return act(null); pick = true; aim = -1; msg = `Forte até ${s.body.bands[0]} células, médio até ${s.body.bands[1]}, fraco até ${s.body.bands[2]}. Toque de novo para cantar${s.body.song > 1 ? ' (gasta 2)' : ''}.`; return draw(); }
+  if (c === s.p) { pan = [0, 0]; map = false; if (pick) return act(null); pick = true; aim = -1; msg = `Forte até ${s.body.bands[0]} células, médio até ${s.body.bands[1]}, fraco até ${s.body.bands[2]}. Toque de novo para chamar${s.body.song > 1 ? ' (gasta 2)' : ''}.`; return draw(); }
   const m = moves(s);
   if (m.out.includes(c)) { if (c === aim) return act(m.path(c)); aim = c; pick = false; msg = presa ? 'Toque de novo para caçar este ser menor.' : about ? about + ' Toque de novo para escolher este parceiro.' : m.path(c).some(x => s.pod.includes(x)) ? 'Há vagens secas neste caminho. Se você pisar, elas estalam, e os predadores a até 4 células ouvem. Toque de novo para andar.' : 'Toque de novo para andar até ali.'; return draw(); }
   if (pick || aim >= 0) { pick = false; aim = -1; msg = advice(); return draw(); }
-  msg = WALL.has(c) ? 'As pedras fecham o caminho. Dê a volta.' : s.m.some((m, i) => m === c && sees(s, c) && !s.called[i]) ? 'Ele ainda não ouviu o seu chamado. Cante primeiro.' : s.e.some((e, k) => shown(s, e, s.oe[k]) && dist(e, c) <= reachOf(s, k)) ? 'Perigo: ali o predador alcança você.' : `Você anda até ${s.body.walk} células por turno, até a célula destacada.`; draw();
+  msg = WALL.has(c) ? 'As pedras fecham o caminho. Dê a volta.' : s.m.some((m, i) => m === c && sees(s, c) && !s.called[i]) ? 'Ele ainda não ouviu o seu chamado. Chame primeiro.' : s.e.some((e, k) => shown(s, e, s.oe[k]) && dist(e, c) <= reachOf(s, k)) ? 'Perigo: ali o predador alcança você.' : `Você anda até ${s.body.walk} células por turno, até a célula destacada.`; draw();
 }
 // virada: a noite fecha, o mundo seguinte é pintado e só então a névoa aparece
 let turning = false;
@@ -1757,7 +1757,7 @@ const saveDay = () => { if (!day.practice) writeDay({ key: day.key, log }); };
 function finishDay() { const r = { key: day.key, log, win: end === 'win', turns, songs, energy: Math.max(0, s.energy), end, pts: points(end === 'win', s.energy, songs) }; if (!day.practice) writeDay(r); showDay(r, day.practice); }
 let card = null; // imagem do resultado, pronta antes do toque: o iPhone só deixa enviar direto do toque
 function showDay(r, practice) {
-  $('day-t').textContent = r.win ? `${r.pts} pontos` : 'Hoje a floresta venceu'; $('day-p').textContent = (practice ? 'Treino: não substitui o primeiro resultado do dia. ' : '') + (r.win ? `Encontro 100, energia restante ${r.energy} × 10, cantos ${r.songs} × −5.` : 'Sem encontro, não há pontos.');
+  $('day-t').textContent = r.win ? `${r.pts} pontos` : 'Hoje a floresta venceu'; $('day-p').textContent = (practice ? 'Treino: não substitui o primeiro resultado do dia. ' : '') + (r.win ? `Encontro 100, energia restante ${r.energy} × 10, chamados ${r.songs} × −5.` : 'Sem encontro, não há pontos.');
   const n = r.log.length + 1, b = $('share'), mine = card = {}; $('day-fila').innerHTML = RESULTADO.html(r); $('day-fila').style.setProperty('--d', n > 24 ? '30px' : n > 12 ? '38px' : '48px'); $('day-fila').hidden = false; $('day-img').hidden = true;
   b.hidden = false; b.disabled = true; b.textContent = 'Preparando a imagem';
   RESULTADO.arquivo(r, today().label, ART.faixa).then(f => { if (card === mine) { mine.file = f; b.disabled = false; b.textContent = 'Enviar resultado'; } }, () => { if (card === mine) b.hidden = true; });
@@ -1817,7 +1817,7 @@ $('sound').addEventListener('click', () => { mute = !mute; labels(); store(); if
 $('m-sound').addEventListener('click', async () => {
   const say = t => { $('sound-say').hidden = false; $('sound-say').textContent = t; }, b = $('m-sound'); if (b.disabled) return; b.disabled = true; mute = false; labels(); store();
   try { ac ??= new (window.AudioContext || window.webkitAudioContext)(); bus ??= room(ac, geral(ac)); ac.resume()?.catch?.(() => {}); } catch {}
-  say('Você deve ouvir dois cantos: o primeiro agora, o segundo mais agudo.'); let one, two;
+  say('Você deve ouvir dois chamados: o primeiro agora, o segundo mais agudo.'); let one, two;
   try { await viaElement(SONG, [1, 1]); one = 'tocou'; } catch (e) { one = e?.name || 'erro'; }
   await new Promise(r => setTimeout(r, 2000)); try { two = await viaWeb(SONG, [1.5, 1]); } catch (e) { two = e?.name || 'erro'; }
   await new Promise(r => setTimeout(r, 1300)); say('Não ouviu? Aumente o volume pelos botões do aparelho e teste de novo.'); b.disabled = false; b.dataset.resultado = `1 ${one}, 2 ${two}, ${session || 'sem sessão'}`;

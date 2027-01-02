@@ -3763,7 +3763,10 @@ float po=n3(vR*.16),pf=n3(vR*.55); float esc=n3(vR*.05+po*.5); diffuseColor.rgb*
 vec3 gr=sign(dt)*(hx*r1+hy*r2); normal=normalize(max(abs(dt),1e-5)*normal-gr*.55); }`
         )
         // perto do chão entra menos luz: o volume aparece
-        .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\nfloat oc=mix(1.,mix(.4,1.,smoothstep(-95.,45.,vR.y)),pele); reflectedLight.directDiffuse*=.62*oc; reflectedLight.indirectDiffuse*=.8*oc;')
+        .replace(
+          '#include <lights_fragment_end>',
+          '#include <lights_fragment_end>\nfloat oc=mix(1.,mix(.4,1.,smoothstep(-95.,45.,vR.y)),pele); reflectedLight.directDiffuse*=.62*oc; reflectedLight.indirectDiffuse*=.8*oc;'
+        )
         // luz que atravessa a pele, contorno aceso e luz própria
         .replace(
           '#include <emissivemap_fragment>',
@@ -4246,7 +4249,13 @@ c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/190.;gl
   function montaChao() {
     const k = Chao.caixa,
       m = new T3.MeshStandardMaterial({ roughness: 1, metalness: 0, envMapIntensity: 0.55 }),
-      q = (partes.uChao = { uA: { value: tex.preta }, uB: { value: tex.plano }, uPronto: { value: 0 }, uTipo: { value: tex.tipo }, uSolo: { value: [0, 1, 2].map(() => new Color()) } });
+      q = (partes.uChao = {
+        uA: { value: tex.preta },
+        uB: { value: tex.plano },
+        uPronto: { value: 0 },
+        uTipo: { value: tex.tipo },
+        uSolo: { value: [0, 1, 2].map(() => new Color()) },
+      });
     m.onBeforeCompile = s => {
       poe(s, q);
       s.vertexShader = s.vertexShader
@@ -6236,7 +6245,7 @@ const CAPA3 = (() => {
       C.seres.forEach((s, k) => {
         const alto = (qual === 'alta' ? 100 : 0) * (s.sobe ?? 1);   // na tela alta os seres descem com a pintura; os que ficam junto dos ombros, menos
         const o = `${s.c[0]}px ${s.c[1] + alto}px`, desce = b => [b[0], b[1] + alto, ...b.slice(2)], g = z => { const q = folha(z, JEITO[s.t]); q.style.transformOrigin = o; return q; };
-        const chao = g(Z.sombra), q = g((C.z || Z.seres)[k]), pinta = () => {
+        const chao = g(Z.sombra), q = g(Math.max((C.z || Z.seres)[k], vivos ? 72 + k * 4 : 0)), pinta = () => {
         foto(`${n}/${k}sombra`, desce([s.s[0] + 5, s.s[1] + 8, s.s[2], s.s[3]]), chao); s.p.forEach(([p, ...b]) => foto(`${n}/${k}${p}`, desce(b), q, 'c3-' + p)); s.l?.forEach(brilho(q, alto)); };
         if (C.canta != null) for (let i = 0; i < 2; i++) { const r = s.t === 'c1' ? 78 : 26 + (s.p[0][3] | 0) * .5; novo('c3-canto', q, `${caixa([s.c[0] - r, s.c[1] + alto - r, r * 2, r * 2])};--t:${(s.t === 'c1' ? 0 : .9 + k * .55) + i * .5 - 7}s`); }   // o canto sai do ser da pessoa e os parceiros respondem, um de cada vez
         if (!vivos) return pinta();
@@ -7537,10 +7546,11 @@ const Seres = (() => {
     m.solta();
     return c;
   }
-  // para a capa: 32 quadros balançando e respirando e 16 de uma volta inteira
-  async function vitrine(s, atraso = 0) {
-    const Q = 240,
-      m = await Corpos.cria(s),
+  // para a capa: 32 quadros balançando e respirando e 16 de uma volta inteira; parceiros iguais usam a mesma folha
+  const Q = 240,
+    daCapa = new Map();
+  async function folhaDaCapa(s) {
+    const m = await Corpos.cria(s),
       c = Cena.retrata(m, Q, {
         colunas: 8,
         linhas: 6,
@@ -7549,6 +7559,16 @@ const Seres = (() => {
       });
     m.solta();
     if (!c) throw Error('sem placa de vídeo');
+    return c;
+  }
+  async function vitrine(s, atraso = 0) {
+    const n = nome(s);
+    if (!daCapa.has(n))
+      daCapa.set(
+        n,
+        folhaDaCapa(s).finally(() => setTimeout(() => daCapa.delete(n), 3000))
+      );
+    const c = await daCapa.get(n);
     const tela = document.createElement('canvas'),
       g = tela.getContext('2d'),
       [k, y] = encaixe(s),
@@ -10193,7 +10213,7 @@ const Telas = (() => {
             tipo === 'c1' ? q : tipo === 'c2' ? Seres.par(l.arte, null) : Seres.pre(caca[(Math.random() * caca.length) | 0], k),
             tipo !== 'c1' ? k * 9 : 0
           );
-      corCapa = CAPA3.monta($('cover-art'), 'capa4', { v: '587d5388', botao: placa ? b : null, capa: 0, vivos }).cor;
+      corCapa = CAPA3.monta($('cover-art'), 'capa4', { v: 'd7a21485', botao: placa ? b : null, capa: 0, vivos }).cor;
     } catch (e) {
       window.__capa = String(e);
     }

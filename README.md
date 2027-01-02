@@ -2,8 +2,9 @@
 
 Jogo de lógica em HTML5, para jogar no navegador: https://noitenafloresta.netlify.app
 
-- `/`: versão 2, a atual (2.9)
+- `/`: versão 4.0, a atual, em português e inglês
 - `/1/`: versão 1
-- `/3/`: teste da 3.0, em que é preciso salvar todos os parceiros
+- `/2/`: versão 2 (2.9)
+- `/3/`: versão 3 (3.3)
 
-O Netlify publica o que está no `main`.
+O Netlify publica o que está no `main`. O `index.html` da raiz e o `sw.js` são montados a partir das fontes; não editar à mão.
